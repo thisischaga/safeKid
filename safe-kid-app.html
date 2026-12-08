@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFE-KID — Maquette mobile interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#10233a}
+button{font-family:inherit}
+.h{padding:42px 24px 28px;color:#fff;background:var(--c);border-radius:0 0 32px 32px}
+.br{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.mk{width:36px;height:36px;border-radius:12px;background:#e85d04;display:grid;place-items:center}
+.bn{font-weight:700;font-size:15px;letter-spacing:.05em}
+.ey{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;opacity:.9}
+h1{margin:6px 0 0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.sub{margin:8px 0 0;font-size:14px;line-height:1.5;opacity:.92}
+.pl{display:flex;gap:8px;margin-top:16px}.pl span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16)}
+.b{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.c{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(10,37,64,.06),0 8px 20px rgba(10,37,64,.05)}
+.l{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4a5b6e;margin:0 0 10px}
+.p{margin:0;font-size:14px;line-height:1.5;color:#4a5b6e}
+.cd{font-size:32px;font-weight:800;letter-spacing:.06em;color:#0a2540;margin-bottom:6px}
+.mo{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 1px 2px rgba(10,37,64,.06),0 8px 20px rgba(10,37,64,.05)}
+.mo i{width:40px;height:40px;border-radius:50%;background:var(--t);display:grid;place-items:center;flex:none}
+.mo b{display:block;font-size:14px;color:#0a2540}.mo small{font-size:13px;color:#4a5b6e}
+.nt{display:flex;gap:12px;padding:14px;border-radius:20px;background:var(--bg)}
+.nt i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.nt b{display:block;font-size:14px;color:var(--k);margin-bottom:2px}.nt p{margin:0;font-size:13px;line-height:1.45;color:#3b4a5c}
+.fl{font-size:13px;font-weight:600;color:#10233a;margin:0 0 6px}
+.sg{display:flex;background:#eaeef4;border-radius:14px;padding:4px;margin-bottom:12px}.sg:last-child{margin-bottom:0}
+.sg button{flex:1;border:0;background:transparent;min-height:44px;padding:0 4px;font-size:13px;font-weight:600;border-radius:10px;color:#4a5b6e;cursor:pointer}
+.sg .on{background:#fff;color:#0a2540;box-shadow:0 1px 3px rgba(10,37,64,.12)}
+.mp{height:150px;isolation:isolate;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#dde7f1,#eef3f8 50%,#d6e2ee)}
+
+.mp span{position:absolute;left:10px;bottom:8px;background:#fff;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;color:#0a2540}
+.sm{background:#eaf4fa;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#1d3a52}
+.sc{border:1.5px dashed #9fb0c4;border-radius:20px;background:#fff;padding:18px;text-align:center}
+.sc div{width:140px;height:76px;margin:0 auto 12px;border-radius:14px;background:linear-gradient(90deg,transparent 48%,#e85d04 50%,transparent 52%),#f3f6fa;box-shadow:inset 0 0 0 2px #0a2540}
+.ac{margin-top:auto;display:grid;gap:10px}
+.bt{border:0;border-radius:16px;min-height:52px;font-size:15px;font-weight:700;color:#fff;background:var(--a)}
+.gh{background:#fff;color:#0a2540;box-shadow:inset 0 0 0 1px #d0d9e5}
+.tm{display:flex;align-items:center;justify-content:space-between}
+.tm b{font-size:32px;font-weight:800;color:#0a2540;letter-spacing:.03em}
+.tg{font-size:12px;font-weight:700;color:#166534;background:#e5f4ec;padding:6px 12px;border-radius:99px}
+.pg{height:8px;border-radius:99px;background:#e6ecf3;margin:12px 0}.pg span{display:block;width:80%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e85d04,#f4a261)}
+.ck{display:grid;gap:12px}.ck div{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4}
+.ck i{width:24px;height:24px;border-radius:50%;background:#166534;display:grid;place-items:center;flex:none}
+body{background:#e8ecf2}
+.intro{text-align:center;padding:36px 16px 0}.intro h1{font-size:clamp(24px,3vw,32px);color:#0a2540}
+.intro p{max-width:640px;margin:10px auto 0;font-size:15px;line-height:1.55;color:#4a5b6e}
+.page{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:32px 16px 24px}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0a2540}
+.ph{position:relative;width:414px;max-width:100%;padding:12px;border-radius:50px;background:linear-gradient(160deg,#1c2634,#0b121c);box-shadow:0 30px 56px rgba(10,37,64,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
+.ph::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:99px;background:#05080d;z-index:3;pointer-events:none}
+.s{width:100%;height:844px;display:flex;flex-direction:column;background:#f3f5f9;border-radius:38px;overflow:hidden}
+.dots{display:flex}.dt{width:26px;height:26px;border:0;background:transparent;position:relative;cursor:pointer}
+.dt::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#aab7c8}.dt.on::after{inset:9px 0;background:#e85d04;border-radius:99px}
+.bt{cursor:pointer;transition:transform .12s}.bt:disabled{opacity:.7;cursor:default}.bt:not(:disabled):active{transform:scale(.98)}
+.bt:focus-visible,.sg button:focus-visible,.dt:focus-visible{outline:3px solid #e85d04;outline-offset:2px}
+.ts{display:none;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;line-height:1.4;background:#e5f4ec;color:#14532d}.ts.w{background:#fff1e6;color:#7c2d12}.ts.show{display:block}
+.cl{display:none;text-align:center;padding:16px;background:#e5f4ec;border-radius:20px}.cl.show{display:block}
+.sl{width:48px;height:48px;border-radius:50%;background:#166534;margin:0 auto;display:grid;place-items:center}
+.cl b{display:block;font-size:16px;color:#0a2540;margin:8px 0 4px}.cl p{margin:0;font-size:13px;line-height:1.45;color:#2d5a43}
+.ft{text-align:center;padding:0 16px 40px;font-size:13px;color:#4a5b6e}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes grow{from{width:0}}
+@keyframes scan{from{top:4px}to{top:calc(100% - 6px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,93,4,.45)}100%{box-shadow:0 0 0 18px rgba(232,93,4,0)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(22,101,52,.5)}100%{box-shadow:0 0 0 16px rgba(22,101,52,0)}}
+@keyframes bump{0%,100%{transform:none}40%{transform:scale(1.03)}}
+@keyframes toast{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.js .col:not(.in) .h>*,.js .col:not(.in) .b>*{opacity:0}
+.col.in .h>*,.col.in .b>*{animation:up .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.ph{transition:transform .25s ease,box-shadow .25s ease}.ph:hover{transform:translateY(-4px);box-shadow:0 38px 64px rgba(10,37,64,.32),inset 0 0 0 1px rgba(255,255,255,.1)}
+.ph.hl{animation:bump .6s ease}
+
+.sc div{position:relative;overflow:hidden}.sc div::after{content:"";position:absolute;left:6px;right:6px;top:4px;height:2px;border-radius:2px;background:#e85d04;box-shadow:0 0 8px #e85d04;animation:scan 1.6s ease-in-out infinite alternate}
+#col-3 .nt i{animation:beat 1.6s ease-in-out infinite}
+.tm b{font-variant-numeric:tabular-nums}
+.col.in .pg span{animation:grow 1.2s .5s cubic-bezier(.2,.7,.2,1) both}
+.js .ck i{transform:scale(0)}.col.in .ck i{animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.col.in .ck div:nth-child(1) i{animation-delay:.7s}.col.in .ck div:nth-child(2) i{animation-delay:.9s}.col.in .ck div:nth-child(3) i{animation-delay:1.1s}.col.in .ck div:nth-child(4) i{animation-delay:1.3s}
+.ts.show,.cl.show{animation:toast .35s ease both}
+.cl.show .sl{animation:pop .5s .1s cubic-bezier(.3,1.6,.5,1) both}
+.mo.flash{animation:flash .9s ease-out}
+.bt:not(:disabled):hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+.mm{position:absolute;inset:0;background:#dde7f1;font-family:inherit}
+.mp span{z-index:800;pointer-events:none;box-shadow:0 2px 8px rgba(10,37,64,.18)}
+.pin{display:block;position:relative;width:18px;height:18px;border-radius:50%;background:#e85d04;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;animation:ring 2s ease-out infinite}
+.pin.nv{background:#0a2540}
+.leaflet-container .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.85)}
+
+.hr{display:flex;align-items:center;gap:16px}.hr h1{margin-top:4px}
+.av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.av::after{content:"";position:absolute;inset:0;border-radius:50%;animation:halo 2.4s ease-out infinite}
+.fa{width:72px;height:72px;display:block;overflow:visible}.fa.rs{display:none}
+.fa .bl,.fa .pu,.fa .tw{transform-box:fill-box;transform-origin:center}
+.fa .bl{animation:blink 4.5s infinite}.fa .pu{animation:dart 2.6s ease-in-out infinite}.fa .dr{animation:drop 1.8s ease-in infinite}.fa .tw{animation:twk 1.6s ease-in-out infinite}
+.av.fl .fa{animation:float 3.2s ease-in-out infinite}.av.sh .fa{animation:shake .7s ease-in-out infinite}.av.bo .fa{animation:hop 1.8s ease-in-out infinite}
+.av.done .fa.a{display:none}.av.done .fa.rs{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.sn{margin:16px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.14);font-size:14px;line-height:1.4}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes dart{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}
+@keyframes drop{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(20deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+.fpw{display:block}.js .col:not(.in) .fpw,.js .col:not(.in) .ctl{opacity:0}.col.in .fpw,.col.in .ctl{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.fp{position:relative;width:300px;padding:24px 22px 28px;border-radius:46px 46px 64px 64px;background:linear-gradient(165deg,#2c3541,#11161e);box-shadow:0 30px 56px rgba(10,37,64,.3),inset 0 0 0 1px rgba(255,255,255,.08)}
+.fp.vib{animation:vib .12s linear 14}.fp.ring{animation:vib .14s linear infinite}
+@keyframes vib{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-.6deg)}75%{transform:translate(2px,-1px) rotate(.6deg)}}
+.spk{width:70px;height:6px;border-radius:9px;background:#05080d;margin:0 auto 14px}
+.scr{background:#05080d;padding:7px;border-radius:18px;margin-bottom:16px}
+.lcd{height:310px;display:flex;flex-direction:column;border-radius:11px;overflow:hidden;color:#fff;background:linear-gradient(170deg,#0f2a47,#1b4a78)}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font:600 11px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.28)}
+.mn{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 12px;text-align:center}
+.fav{position:relative;flex:none;width:76px;height:76px;display:grid;place-items:center}.fav .fa{width:68px;height:68px}
+.fav.fl .fa{animation:float 3.2s ease-in-out infinite}.fav.sh .fa{animation:shake .7s ease-in-out infinite}.fav.bo .fa{animation:hop 1.8s ease-in-out infinite}
+.fav.rg::before,.fav.rg::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:wave 1.6s ease-out infinite}.fav.rg::after{animation-delay:.8s}
+@keyframes wave{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.ic{position:absolute;right:-8px;top:-6px;width:32px;height:32px;border-radius:50%;background:#e85d04;display:grid;place-items:center;animation:hop 1s ease-in-out infinite}
+.t1{font-size:16px;font-weight:700;line-height:1.2}.t1.big{font-size:36px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.t2{font-size:12px;opacity:.88;font-variant-numeric:tabular-nums}
+.bd{font:12px/1.45 ui-monospace,Menlo,monospace;color:#dbe8f5;max-height:118px;overflow:hidden}.bd.sub{animation:toast .4s ease both}
+.wv{display:flex;gap:4px;align-items:center;height:28px}.wv[hidden]{display:none}.wv i{width:4px;height:8px;border-radius:2px;background:#f4a261;animation:eq 1s ease-in-out infinite}
+.wv i:nth-child(2){animation-delay:.15s}.wv i:nth-child(3){animation-delay:.3s}.wv i:nth-child(4){animation-delay:.45s}.wv i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:6px}50%{height:26px}}
+.skb{display:flex;justify-content:space-between;padding:8px 12px;background:rgba(0,0,0,.4);font:700 12px ui-monospace,Menlo,monospace;min-height:32px}
+.nav{display:grid;grid-template-columns:62px 1fr 62px;gap:10px;align-items:center;margin-bottom:12px}
+.k{height:40px;border:0;border-radius:14px;background:linear-gradient(180deg,#48525f,#2d3541);color:#e8edf4;font:700 16px inherit;line-height:1;box-shadow:0 3px 0 #0b0f15,inset 0 1px 0 rgba(255,255,255,.14);cursor:pointer;transition:transform .08s,box-shadow .08s;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}
+.k small{font-size:9px;font-weight:600;opacity:.8;letter-spacing:.06em;margin-top:2px;min-height:9px}
+.k:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0f15}.k:focus-visible{outline:3px solid #e85d04;outline-offset:2px}
+.k.g{background:linear-gradient(180deg,#2fa56b,#1b7a4c)}.k.r{background:linear-gradient(180deg,#d0453a,#8f2a22)}
+.dp{position:relative;width:84px;height:84px;margin:0 auto;border-radius:50%;background:#1a212b;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.dp .k{position:absolute;width:30px;height:24px;padding:0;border-radius:8px;box-shadow:none;background:transparent}
+.dp .u{left:27px;top:2px}.dp .d{left:27px;bottom:2px}.dp .l{left:1px;top:30px;width:24px;height:24px}.dp .rr{right:1px;top:30px;width:24px;height:24px}
+.dp .ok{left:27px;top:27px;width:30px;height:30px;border-radius:50%;font-size:11px;background:linear-gradient(180deg,#48525f,#2d3541);box-shadow:0 2px 0 #0b0f15}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad .k{height:42px}
+.ctl{display:grid;gap:10px;width:300px;margin-top:14px}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+</head>
+<body>
+<header class="intro"><h1>SAFE-KID · parcours parent et enfant</h1><p>Entrée, alerte, sortie anticipée, confirmation parent. Si l’enfant est scanné à la sortie avant le parent, une alerte SMS part immédiatement.</p></header>
+<main class="page"><div class="col" id="col-1"><div class="lb">1 · Accueil et repère d’entrée</div><div class="ph"><section class="s" style="--c:#0a2540" aria-label="1 · Accueil et repère d’entrée"><div class="h"><div class="hr"><div class="av fl"><svg class="fa a" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#ffe0b0"/><g fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 29q7-4 14 0M45 29q7-4 14 0"/><path d="M27 52q13 11 26 0"/></g><g fill="#3b2a1a"><ellipse class="bl" cx="28" cy="38" rx="3.4" ry="4"/><ellipse class="bl" cx="52" cy="38" rx="3.4" ry="4"/></g><circle cx="19" cy="52" r="5" fill="#ff9d8a" opacity="0.35"/><circle cx="61" cy="52" r="5" fill="#ff9d8a" opacity="0.35"/></svg></div><div><div class="ey">Entrée Foire · Poste A</div><h1>Enfant enregistré</h1></div></div><p class="sub">Bracelet remis à l’enfant, ticket remis au parent.</p><p class="sn"><b>Parent serein</b> · bracelet et ticket remis</p><div class="pl"><span>GPS actif</span><span>SMS de secours</span></div></div><div class="b"><div class="c"><h2 class="l">Code repère</h2><div class="cd">SK-0248</div><p class="p">Bracelet enfant et ticket parent. La sortie sera à confirmer plus tard.</p></div><div class="c"><h2 class="l">Préférences de contact</h2><p class="fl">Langue</p><div class="sg"><button type="button" class="on" aria-pressed="true">Éwé</button><button type="button" class="" aria-pressed="false">Kabyè</button><button type="button" class="" aria-pressed="false">Français</button></div><p class="fl">Canal de secours</p><div class="sg"><button type="button" class="on" aria-pressed="true">Appel vocal</button><button type="button" class="" aria-pressed="false">SMS simple</button></div></div><div class="c"><h2 class="l">Repère GPS d’entrée</h2><div class="mp" data-map="entree" role="img" aria-label="Carte : Entrée principale"><div class="mm"></div><span>Entrée principale</span></div></div><div class="ac"><button class="bt" style="--a:#c2410c" data-goto="2">Signaler enfant trouvé ou perdu</button><button class="bt gh" style="--a:#0a2540" data-goto="3">Scanner une sortie</button></div></div></section></div><div class="dots"><button type="button" class="dt on" data-goto="1" aria-label="Écran 1"></button><button type="button" class="dt" data-goto="2" aria-label="Écran 2"></button><button type="button" class="dt" data-goto="3" aria-label="Écran 3"></button><button type="button" class="dt" data-goto="4" aria-label="Écran 4"></button><button type="button" class="dt" data-goto="5" aria-label="Écran 5"></button></div></div><div class="col" id="col-2"><div class="lb">2 · Prise en charge et alerte</div><div class="ph"><section class="s" style="--c:#0a2540" aria-label="2 · Prise en charge et alerte"><div class="h"><div class="hr"><div class="av fl"><svg class="fa a" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#ffe0b0"/><g fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 33l13-6M59 33l-13-6"/><path d="M29 58q11-9 22 0"/></g><g fill="#3b2a1a"><ellipse class="bl" cx="28" cy="40" rx="3.4" ry="4"/><ellipse class="bl" cx="52" cy="40" rx="3.4" ry="4"/></g></svg></div><div><div class="ey">Zone d’attente · Poste central</div><h1>Alerte terrain</h1></div></div><p class="sub">Enfant pris en charge, parent à prévenir.</p><p class="sn"><b>Parent inquiet</b> · en attente d’un SMS ou d’un appel</p><div class="pl"><span>SK-0248</span><span>Relais talkie</span></div></div><div class="b"><div class="c"><h2 class="l">Code repère</h2><div class="cd">SK-0248</div><p class="p">Fille d’environ 6 ans, t-shirt blanc, vue au Pavillon Artisanat.</p></div><div class="nt" style="--bg:#fff1e6;--k:#9a3412"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg></i><div><b>En zone d’attente sécurisée</b><p>Relayer aussi par talkie, ne pas compter sur le micro seul.</p></div></div><div class="c"><h2 class="l">Position GPS</h2><div class="mp" data-map="alerte" role="img" aria-label="Carte : Artisanat → Poste central"><div class="mm"></div><span>Artisanat → Poste central</span></div></div><div class="c"><h2 class="l">Aperçu du SMS parent</h2><div class="sm">SAFE-KID SK-0248 : enfant au Poste central. Présentez le ticket parent. Infos : 00 00 00 00.</div></div><div class="ac"><div class="ts" id="t-sms" role="status">SMS envoyé · canal de secours actif (sans Internet).</div><button class="bt" style="--a:#075985" id="btn-sms">Lancer appel / SMS parent</button><button class="bt" style="--a:#c2410c" data-goto="4">Vérifier la remise</button></div></div></section></div><div class="dots"><button type="button" class="dt" data-goto="1" aria-label="Écran 1"></button><button type="button" class="dt on" data-goto="2" aria-label="Écran 2"></button><button type="button" class="dt" data-goto="3" aria-label="Écran 3"></button><button type="button" class="dt" data-goto="4" aria-label="Écran 4"></button><button type="button" class="dt" data-goto="5" aria-label="Écran 5"></button></div></div><div class="col" id="col-3"><div class="lb">3 · Sortie enfant avant parent</div><div class="ph"><section class="s" style="--c:#8f2a22" aria-label="3 · Sortie enfant avant parent"><div class="h"><div class="hr"><div class="av sh"><svg class="fa a" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#ffe0b0"/><g fill="#fff" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="37" r="7"/><circle cx="52" cy="37" r="7"/></g><g fill="#3b2a1a"><circle class="pu" cx="28" cy="38" r="2.8"/><circle class="pu" cx="52" cy="38" r="2.8"/></g><g fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 23l14-3M61 23l-14-3"/></g><ellipse cx="40" cy="59" rx="6" ry="7.5" fill="#7a2a22" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="dr" d="M66 12C61 19 61 25 66 25S71 19 66 12Z" fill="#7cc4f2"/></svg></div><div><div class="ey">Portail Sud · contrôle</div><h1>Scan sortie</h1></div></div><p class="sub">Contrôle du bracelet avant tout passage.</p><p class="sn"><b>Parent anxieux</b> · à prévenir tout de suite</p><div class="pl"><span>Alerte prioritaire</span><span>SMS parent</span></div></div><div class="b"><div class="sc"><div></div><p class="p">Scanner le bracelet <b>SK-0248</b> au portail</p></div><div class="nt" style="--bg:#fde8e6;--k:#b42318"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg></i><div><b>Enfant scanné sans confirmation parent</b><p>Sortie anticipée détectée. Retenir l’enfant en zone sécurisée et alerter le parent.</p></div></div><div class="c"><h2 class="l">SMS automatique au parent</h2><div class="sm">ALERTE SAFE-KID SK-0248 : votre enfant a été scanné à la sortie (Portail Sud) sans votre confirmation. Présentez-vous au contrôle. 00 00 00 00.</div></div><div class="c"><h2 class="l">Position GPS de sortie</h2><div class="mp" data-map="sortie" role="img" aria-label="Carte : Portail Sud · retenu sur place"><div class="mm"></div><span>Portail Sud · retenu sur place</span></div></div><div class="ac"><div class="ts w" id="t-exit" role="status">Alerte envoyée · enfant retenu au Portail Sud jusqu’à confirmation parent.</div><button class="bt" style="--a:#b42318" id="btn-exit">Signaler aux parents par SMS</button><button class="bt" style="--a:#c2410c" data-goto="4">Attendre la confirmation parent</button></div></div></section></div><div class="dots"><button type="button" class="dt" data-goto="1" aria-label="Écran 1"></button><button type="button" class="dt" data-goto="2" aria-label="Écran 2"></button><button type="button" class="dt on" data-goto="3" aria-label="Écran 3"></button><button type="button" class="dt" data-goto="4" aria-label="Écran 4"></button><button type="button" class="dt" data-goto="5" aria-label="Écran 5"></button></div></div><div class="col" id="col-4"><div class="lb">4 · Confirmation sortie parent</div><div class="ph"><section class="s" style="--c:#14613f" aria-label="4 · Confirmation sortie parent"><div class="h"><div class="hr"><div class="av bo"><svg class="fa a" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#ffe0b0"/><g fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 39q6-7 12 0M46 39q6-7 12 0"/></g><path d="M26 50q14 18 28 0z" fill="#7a2a22" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="52" r="5" fill="#ff9d8a" opacity="0.55"/><circle cx="61" cy="52" r="5" fill="#ff9d8a" opacity="0.55"/><path d="M67 18c-3 4-3 8 0 8s3-4 0-8z" fill="#7cc4f2"/></svg><svg class="fa rs" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#ffe0b0"/><g fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 39q6-7 12 0M46 39q6-7 12 0"/></g><path d="M26 50q14 18 28 0z" fill="#7a2a22" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="52" r="5" fill="#ff9d8a" opacity="0.55"/><circle cx="61" cy="52" r="5" fill="#ff9d8a" opacity="0.55"/><path class="tw" d="M0-6l1.8 4.2L6 0 1.8 1.8 0 6-1.8 1.8-6 0l4.2-1.8z" transform="translate(66 16)" fill="#ffc233"/><path class="tw" style="animation-delay:.6s" d="M0-6l1.8 4.2L6 0 1.8 1.8 0 6-1.8 1.8-6 0l4.2-1.8z" transform="translate(13 22) scale(.7)" fill="#ffc233"/></svg></div><div><div class="ey">Validation parent obligatoire</div><h1>Sortie sécurisée</h1></div></div><p class="sub">La remise n’est valide qu’avec le parent.</p><p class="sn"><b>Parent soulagé</b> · prêt à confirmer la sortie</p><div class="pl"><span>SK-0248</span><span>Double agent</span></div></div><div class="b"><div class="c"><h2 class="l">Temps écoulé</h2><div class="tm"><b>12:04</b><span class="tg">Sous 15 min</span></div><div class="pg"><span></span></div><p class="p">Depuis le signalement ou le scan.</p></div><div class="c"><h2 class="l">Contrôle avant sortie</h2><div class="ck"><div><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Ticket parent = bracelet <b>SK-0248</b></span></div><div><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Identité vérifiée, médiation de langue (Éwé) si besoin</span></div><div><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Deux agents valident la remise</span></div><div><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Le parent confirme explicitement la sortie</span></div></div></div><div class="nt" style="--bg:#e5f4ec;--k:#166534"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg></i><div><b>Règle de la Foire</b><p>Sans confirmation du parent, l’enfant ne quitte pas le site, même scanné au portail.</p></div></div><div class="ac"><div class="cl" id="closed" role="status"><div class="sl"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Dossier clôturé</b><p>Sortie confirmée par le parent · SK-0248 · traces GPS et SMS archivées.</p></div><button class="bt" style="--a:#166534" id="btn-confirm">Confirmer la sortie avec le parent</button><button class="bt" style="--a:#0a2540" id="btn-close">Valider la remise en sécurité</button></div></div></section></div><div class="dots"><button type="button" class="dt" data-goto="1" aria-label="Écran 1"></button><button type="button" class="dt" data-goto="2" aria-label="Écran 2"></button><button type="button" class="dt" data-goto="3" aria-label="Écran 3"></button><button type="button" class="dt on" data-goto="4" aria-label="Écran 4"></button><button type="button" class="dt" data-goto="5" aria-label="Écran 5"></button></div></div><div class="col" id="col-5"><div class="lb">5 · Téléphone à touches du parent</div><div class="fpw"><div class="fp" id="fp"><div class="spk"></div><div class="scr"><div class="lcd" id="lcd" data-s="idle"><div class="sb"><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff" aria-hidden="true"><rect x="0" y="8" width="3" height="3"/><rect x="4" y="5.5" width="3" height="5.5"/><rect x="8" y="3" width="3" height="8"/><rect x="12" y="0" width="3" height="11"/></svg><span>16:12</span><svg width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="#fff" aria-hidden="true"><rect x=".5" y=".5" width="16" height="9" rx="2"/><rect x="2" y="2" width="11" height="6" fill="#fff" stroke="none"/><path d="M18.5 3v4" stroke-width="2"/></svg></div><div class="mn"><div class="fav" id="fv"></div><div class="t1" id="t1" aria-live="polite"></div><div class="t2" id="t2"></div><div class="wv" id="wv" hidden><i></i><i></i><i></i><i></i><i></i></div><div class="bd" id="bd"></div></div><div class="skb"><span id="sl"></span><span id="sr"></span></div></div></div>
+<div class="nav"><button type="button" class="k" id="kl" aria-label="Touche écran gauche">&nbsp;</button><div class="dp"><button type="button" class="k u" aria-label="Haut"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e8edf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="k d" aria-label="Bas"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e8edf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="k l" aria-label="Gauche"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e8edf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="k rr" aria-label="Droite"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e8edf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="k ok" aria-label="OK">OK</button></div><button type="button" class="k" id="kr" aria-label="Touche écran droite">&nbsp;</button></div>
+<div class="nav"><button type="button" class="k g" id="kg" aria-label="Décrocher"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button><span></span><button type="button" class="k r" id="ke" aria-label="Raccrocher"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pad"><button type="button" class="k" aria-label="Touche 1">1<small></small></button><button type="button" class="k" aria-label="Touche 2">2<small>ABC</small></button><button type="button" class="k" aria-label="Touche 3">3<small>DEF</small></button><button type="button" class="k" aria-label="Touche 4">4<small>GHI</small></button><button type="button" class="k" aria-label="Touche 5">5<small>JKL</small></button><button type="button" class="k" aria-label="Touche 6">6<small>MNO</small></button><button type="button" class="k" aria-label="Touche 7">7<small>PQRS</small></button><button type="button" class="k" aria-label="Touche 8">8<small>TUV</small></button><button type="button" class="k" aria-label="Touche 9">9<small>WXYZ</small></button><button type="button" class="k" aria-label="Touche *">*<small></small></button><button type="button" class="k" aria-label="Touche 0">0<small>+</small></button><button type="button" class="k" aria-label="Touche #">#<small></small></button></div></div></div>
+<p class="ft">Données fictives · n° 00 00 00 00 · la sortie n’est valide qu’après confirmation du parent.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function goTo(n){const c=$('col-'+n);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});const ph=c.querySelector('.ph');if(ph){ph.classList.remove('hl');void ph.offsetWidth;ph.classList.add('hl')}}
+document.querySelectorAll('.h,.b').forEach(p=>[...p.children].forEach((c,i)=>c.style.setProperty('--i',i+(p.classList.contains('b')?4:0))));
+const cols=document.querySelectorAll('.col');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);maps.forEach(m=>m.invalidateSize())}}),{threshold:.2});cols.forEach(c=>io.observe(c))}else cols.forEach(c=>c.classList.add('in'));
+const clk=document.querySelector('.tm b');let sec=12*60+4;
+const tick=setInterval(()=>{sec++;clk.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+document.querySelectorAll('[data-goto]').forEach(e=>e.addEventListener('click',()=>goTo(e.dataset.goto)));
+document.querySelectorAll('.sg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true')}));
+function done(btn,toast,label){const t=$(toast);t.classList.add('show');t.scrollIntoView({block:'nearest',behavior:'smooth'});btn.disabled=true;btn.textContent=label}
+$('btn-sms').addEventListener('click',e=>{done(e.currentTarget,'t-sms','SMS envoyé');setTimeout(()=>{goTo(5);play('info')},900)});
+$('btn-exit').addEventListener('click',e=>{done(e.currentTarget,'t-exit','Alerte envoyée');setTimeout(()=>{goTo(5);play('alert')},900)});
+$('btn-confirm').addEventListener('click',e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='Sortie confirmée par le parent';const av=document.querySelector('#col-4 .av');av.classList.add('done');av.classList.replace('bo','fl');document.querySelector('#col-4 .sn').innerHTML='<b>Parent rassuré</b> · sortie validée ensemble'});
+$('btn-close').addEventListener('click',e=>{clearInterval(tick);const c=$('closed');c.classList.add('show');c.scrollIntoView({block:'nearest',behavior:'smooth'});e.currentTarget.disabled=true;e.currentTarget.textContent='Dossier clôturé'});
+
+const MAPS={
+entree:{z:17,pts:[[6.1319,1.2228]],r:45},
+alerte:{z:17,pts:[[6.1330,1.2215],[6.1315,1.2240]],line:true},
+sortie:{z:17,pts:[[6.1300,1.2235]],r:35}};
+const maps=[];
+if(window.L){document.querySelectorAll('[data-map]').forEach(el=>{
+ const cfg=MAPS[el.dataset.map],mp=L.map(el.querySelector('.mm'),{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,attributionControl:false});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mp);
+ L.control.attribution({prefix:false}).addTo(mp);
+ cfg.pts.forEach((pt,i)=>L.marker(pt,{interactive:false,icon:L.divIcon({className:'',html:'<i class="pin'+(i&&cfg.line?' nv':'')+'"></i>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(mp));
+ if(cfg.r)L.circle(cfg.pts[0],{radius:cfg.r,color:'#e85d04',weight:2,fillColor:'#e85d04',fillOpacity:.12}).addTo(mp);
+ if(cfg.line)L.polyline(cfg.pts,{color:'#e85d04',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(mp);
+ if(cfg.pts.length>1)mp.fitBounds(cfg.pts,{padding:[40,40],maxZoom:18});else mp.setView(cfg.pts[0],cfg.z);
+ maps.push(mp)})}
+
+const FACES={};[['calm','#col-1 .fa'],['worried','#col-2 .fa'],['anx','#col-3 .fa'],['rel','#col-4 .fa:not(.rs)'],['rs','#col-4 .fa.rs']].forEach(([k,s])=>FACES[k]=document.querySelector(s).outerHTML.replace('fa rs','fa').replace('fa a','fa'));
+const ENV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>';
+const TXT={info:'SAFE-KID SK-0248 : enfant au Poste central. Présentez le ticket parent. Infos : 00 00 00 00.',alert:'ALERTE SAFE-KID SK-0248 : votre enfant a été scanné à la sortie (Portail Sud) sans votre confirmation. Présentez-vous au contrôle. 00 00 00 00.'};
+const SUBS=['Bonjour, ici SAFE-KID.','Votre enfant SK-0248 est en sécurité.','Présentez le ticket au Poste central.'];
+const NEXT={info:{notif:['read',3500],read:['idle',9000]},alert:{notif:['read',3500],read:['callin',7500],callin:['incall',6000],incall:['end',10000],end:['idle',3500]}};
+const ST={
+idle:{f:'calm',c:'fl',t:'16:12',big:1,t2:'Mar. 8 déc.',l:'Menu',r:'Contacts'},
+notif:{f:'worried',c:'sh',t:'1 nouveau message',t2:'SAFE-KID',l:'Lire',r:'Plus tard',env:1,vib:1},
+callin:{f:'anx',c:'sh',t:'Appel entrant',t2:'SAFE-KID',b:'Poste de contrôle · Portail Sud',l:'Répondre',r:'Refuser',rg:1,ring:1},
+incall:{f:'rel',c:'bo',t:'SAFE-KID',t2:'00:00',l:'Muet',r:'Raccrocher',wave:1},
+end:{f:'rs',c:'bo',t:'Appel terminé',t2:'',b:'Présentez-vous au Poste central.',l:'',r:''}};
+let scn=null,T=[],I=[],cur='idle',csec=0;
+const clr=()=>{T.forEach(clearTimeout);I.forEach(clearInterval);T=[];I=[]};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function go(k){clr();cur=k;
+ let s=Object.assign({},ST[k]);
+ if(k==='read'){const a=scn==='alert';s={f:a?'anx':'worried',c:a?'sh':'fl',t:'SAFE-KID',t2:'Message · 16:12',l:a?'Suite':'Retour',r:a?'Retour':'Options'}}
+ $('lcd').dataset.s=k;
+ $('fv').className='fav '+s.c+(s.rg?' rg':'');
+ $('fv').innerHTML=FACES[s.f]+(s.env?'<span class="ic">'+ENV+'</span>':'');
+ $('t1').textContent=s.t;$('t1').className='t1'+(s.big?' big':'');
+ $('t2').textContent=s.t2||'';$('wv').hidden=!s.wave;
+ $('sl').textContent=s.l||'';$('sr').textContent=s.r||'';
+ $('fp').classList.remove('vib','ring');void $('fp').offsetWidth;
+ if(s.vib)$('fp').classList.add('vib');if(s.ring)$('fp').classList.add('ring');
+ const b=$('bd');b.className='bd';b.textContent=s.b||'';
+ if(k==='read'){const x=TXT[scn||'info'];let i=0;b.textContent='';I.push(setInterval(()=>{b.textContent=x.slice(0,++i);if(i>=x.length)clearInterval(I[0])},26))}
+ if(k==='incall'){csec=0;let j=0;const sub=()=>{b.className='bd sub';b.textContent=SUBS[j++%3]};sub();I.push(setInterval(sub,3000),setInterval(()=>{csec++;$('t2').textContent=mmss(csec)},1000))}
+ if(k==='end')$('t2').textContent='Durée '+mmss(csec);
+ if(k==='idle')scn=null;
+ const n=scn&&NEXT[scn][k];if(n)T.push(setTimeout(go,n[1],n[0]));
+ if(k==='callin'&&!scn)T.push(setTimeout(go,8000,'idle'))}
+function play(kind){scn=kind;go('notif')}
+const KL={notif:()=>go('read'),read:()=>go(scn==='alert'?'callin':'idle'),callin:()=>go('incall')};
+const KR={notif:()=>go('idle'),read:()=>go('idle'),callin:()=>{scn=null;go('idle')},incall:()=>go('end')};
+$('kl').addEventListener('click',()=>KL[cur]&&KL[cur]());
+$('kr').addEventListener('click',()=>KR[cur]&&KR[cur]());
+$('kg').addEventListener('click',()=>{if(cur==='callin')go('incall')});
+$('ke').addEventListener('click',()=>{if(cur==='incall')go('end');else if(cur==='callin'){scn=null;go('idle')}else if(cur!=='idle'){scn=null;go('idle')}});
+$('p-info').addEventListener('click',()=>play('info'));
+$('p-alert').addEventListener('click',()=>play('alert'));
+go('idle');
+</script>
+</body>
+</html>
